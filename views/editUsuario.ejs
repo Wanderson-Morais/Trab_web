@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editar Usuário - <%= user.nome %></title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Editar Usuário</h1>
+      <p>Atualize as informações de <strong><%= user.nome %></strong></p>
+    </div>
+
+
+    <form action="/users/<%= user._id %>/update" method="POST">
+      <% if (typeof csrfToken !== 'undefined' && csrfToken) { %>
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <% } %>
+
+      <div class="form-group">
+        <label for="nome">Nome Completo</label>
+        <input
+          type="text"
+          id="nome"
+          name="nome_usuario"
+          class="form-control"
+          value="<%= user.nome %>"
+          required
+          autofocus
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="cargo">Cargo/Função</label>
+        <input
+          type="text"
+          id="cargo"
+          name="cargo_usuario"
+          class="form-control"
+          value="<%= user.cargo %>"
+          required
+        />
+      </div>
+
+      <% if (user.email) { %>
+        <div class="form-group">
+          <label>Email</label>
+          <input
+            type="text"
+            class="form-control"
+            value="<%= user.email %>"
+            disabled
+          />
+        </div>
+      <% } %>
+
+      <div class="toolbar">
+        <a href="/users" class="btn btn-secondary">
+          ← Cancelar
+        </a>
+        <button type="submit" class="btn btn-success">
+          Salvar Alterações
+        </button>
+      </div>
+    </form>
+
+  </div>
+</body>
+</html>
