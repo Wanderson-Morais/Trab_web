@@ -12,13 +12,13 @@ const mongoose = require('mongoose');
 // - cargo: string obrigatório
 // - criadoEm: data, preenchida automaticamente com Date.now
 const userSchema = new mongoose.Schema({
-	nome: { type: String, required: true },
-	// Identificador único do usuário
-	email: { type: String, required: true, unique: true },
-	cargo: { type: String },
-	// Aqui guardaremos o HASH da senha (campo obrigatório)
-	password: { type: String, required: true },
-	criadoEm: { type: Date, default: Date.now }
+  nome: { type: String, required: true },
+  // Identificador único do usuário
+  email: { type: String, required: true, unique: true },
+  cargo: { type: String },
+  // Aqui guardaremos o HASH da senha (campo obrigatório)
+  password: { type: String, required: true },
+  criadoEm: { type: Date, default: Date.now }
 });
 
 // Criamos o Model (classe) que encapsula a coleção `users`.
